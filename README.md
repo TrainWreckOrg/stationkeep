@@ -1,28 +1,28 @@
 # 🚉 Stationkeep
-Stationkeep is a simple go tool used to check the availability of each room in 3IA.
+Stationkeep is a simple CLI tool made in go used to check the availability of each room in 3IA.
 
 ## Usage :
-### In the terminal (like a hacker (▀̿Ĺ̯▀̿ ̿))
-just run the .exe like this
+just run the .exe by providing a date like this
 ```bash
-./stationkeep.exe
+./stationkeep.exe dd mm yyyy
 ```
 
-or if you prefer to run from source with go installed
-```bash
-go run .
-```
+If no argument are provided, the program will use the current date
+
 (if you want to re-build the .exe, you can run `go build`)
 
-you then get a colored print of the availability of each room at the time you launched the command.
+## Output
+The programm will generate a markdown file at `/output/yyyymmdd.md`.
 
-### Double clicking the .exe file
-just double click, do not type anything in the terminal box, just wait a bit.
+if there is an error, you can often simply run 
+```bash
+mkdir output
+```
+to fix the problem.
 
-In both case you will get a out.txt file detailing the span of time in wich the room is **occupied**.
-
-## Notes :
-- **the out.txt times are the times during wich the room is not free**
-- no data is stored on your computer, hence the long loading time each time you launch the programm
-- yes i could probably make it faster, i will do it, at some point, or not
-- to change the day for wich you check, modify the main.go file and run or rebuild.
+## /!\ NOTES
+- the times provided are the period during wich the room are **occupied**
+- the result may not be 100% accurate (some course do not appear on ADE, and thus cannot be detected)
+- if there is no course during the whole day, the room will not appear, they are sorted by level of the building, so it's easy to find the holes
+- The programm is very slow. (deal with it)
+- those problem may or may not be fixed at some point.
